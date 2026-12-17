@@ -1,3 +1,3 @@
-module github.com/fastfishio/qson
+module github.com/dokku/qson
 
-go 1.24.2
+go 1.24

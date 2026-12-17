@@ -1,0 +1,612 @@
+[
+  {
+    "query": "a=xyz\u0026b[c]=456",
+    "output": "{\"a\":\"xyz\",\"b\":{\"c\":456}}",
+    "error": false
+  },
+  {
+    "query": "bar%5Bone%5D%5Btwo%5D=2\u0026bar[one][red]=112",
+    "output": "{\"bar\":{\"one\":{\"red\":112,\"two\":2}}}",
+    "error": false
+  },
+  {
+    "query": "cat=1\u0026dog=2",
+    "output": "{\"cat\":1,\"dog\":2}",
+    "error": false
+  },
+  {
+    "query": "cat[]=1\u0026cat[]=34",
+    "output": "{\"cat\":[1,34]}",
+    "error": false
+  },
+  {
+    "query": "distinct_id=763_1495187301909_3495\u0026timestamp=1495187523\u0026event=product_add_cart\u0026params%5BproductRefId%5D=8284563078\u0026params%5Bapps%5D%5B%5D=precommend\u0026params%5Bapps%5D%5B%5D=bsales\u0026params%5Bsource%5D=item\u0026params%5Boptions%5D%5Bsegment%5D=cart_recommendation\u0026params%5Boptions%5D%5Btype%5D=up_sell\u0026params%5BtimeExpire%5D=1495187599642\u0026params%5Brecommend_system_product_source%5D=item\u0026params%5Bproduct_id%5D=8284563078\u0026params%5Bvariant_id%5D=27661944134\u0026params%5Bsku%5D=00483332%20(black)\u0026params%5Bsources%5D%5B%5D=product_recommendation\u0026params%5Bcart_token%5D=dc2c336a009edf2762128e65806dfb1d\u0026params%5Bquantity%5D=1\u0026params%5Bnew_popup_upsell_mobile%5D=false\u0026params%5BclientDevice%5D=desktop\u0026params%5BclientIsMobile%5D=false\u0026params%5BclientIsSmallScreen%5D=false\u0026params%5Bnew_popup_crossell_mobile%5D=false\u0026api_key=14c5b7dacea9157029265b174491d340",
+    "output": "{\"api_key\":\"14c5b7dacea9157029265b174491d340\",\"distinct_id\":\"763_1495187301909_3495\",\"event\":\"product_add_cart\",\"params\":{\"apps\":[\"precommend\",\"bsales\"],\"cart_token\":\"dc2c336a009edf2762128e65806dfb1d\",\"clientDevice\":\"desktop\",\"clientIsMobile\":false,\"clientIsSmallScreen\":false,\"new_popup_crossell_mobile\":false,\"new_popup_upsell_mobile\":false,\"options\":{\"segment\":\"cart_recommendation\",\"type\":\"up_sell\"},\"productRefId\":8284563078,\"product_id\":8284563078,\"quantity\":1,\"recommend_system_product_source\":\"item\",\"sku\":\"00483332 (black)\",\"source\":\"item\",\"sources\":[\"product_recommendation\"],\"timeExpire\":1495187599642,\"variant_id\":27661944134},\"timestamp\":1495187523}",
+    "error": false
+  },
+  {
+    "query": "cat=1\u0026cat=2",
+    "output": "{\"cat\":2}",
+    "error": false
+  },
+  {
+    "query": "a[dog][=cat]=123",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a=xyz\u0026b[d]=ben%26jerry",
+    "output": "{\"a\":\"xyz\",\"b\":{\"d\":\"ben\\u0026jerry\"}}",
+    "error": false
+  },
+  {
+    "query": "a=xyz\u0026b[d]=this%20is%20an%3D%20sign",
+    "output": "{\"a\":\"xyz\",\"b\":{\"d\":\"this is an= sign\"}}",
+    "error": false
+  },
+  {
+    "query": "filter=parent%3Dflow12345%26request%3Dreq12345\u0026meta.limit=20\u0026meta.offset=0",
+    "output": "{\"filter\":\"parent=flow12345\\u0026request=req12345\",\"meta.limit\":20,\"meta.offset\":0}",
+    "error": false
+  },
+  {
+    "query": "a[b]=x%2Bc",
+    "output": "{\"a\":{\"b\":\"x c\"}}",
+    "error": false
+  },
+  {
+    "query": "a[b]=%2525",
+    "output": "{\"a\":{\"b\":\"%\"}}",
+    "error": false
+  },
+  {
+    "query": "a[b]=%253D",
+    "output": "{\"a\":{\"b\":\"=\"}}",
+    "error": false
+  },
+  {
+    "query": "a[b]=%252B",
+    "output": "{\"a\":{\"b\":\"+\"}}",
+    "error": false
+  },
+  {
+    "query": "auth[secret_access_key]=2932JSDJ%252BKSDSDJ",
+    "output": "{\"auth\":{\"secret_access_key\":\"2932JSDJ+KSDSDJ\"}}",
+    "error": false
+  },
+  {
+    "query": "auth[k]=a%2Bb",
+    "output": "{\"auth\":{\"k\":\"a b\"}}",
+    "error": false
+  },
+  {
+    "query": "a=x%2Bc",
+    "output": "{\"a\":\"x+c\"}",
+    "error": false
+  },
+  {
+    "query": "a=x+c",
+    "output": "{\"a\":\"x c\"}",
+    "error": false
+  },
+  {
+    "query": "a[b]=x+c",
+    "output": "{\"a\":{\"b\":\"x c\"}}",
+    "error": false
+  },
+  {
+    "query": "a[x%3Dy]=v",
+    "output": "{\"a\":{\"x\":\"y=v\"}}",
+    "error": false
+  },
+  {
+    "query": "a%5Bb%5D=v",
+    "output": "{\"a\":{\"b\":\"v\"}}",
+    "error": false
+  },
+  {
+    "query": "token=abc=",
+    "output": "{\"token\":\"abc=\"}",
+    "error": false
+  },
+  {
+    "query": "uri=https://x/?a=b",
+    "output": "{\"uri\":\"https://x/?a=b\"}",
+    "error": false
+  },
+  {
+    "query": "auth[token]=foobar%3D",
+    "output": "{\"auth\":{\"token\":\"foobar=\"}}",
+    "error": false
+  },
+  {
+    "query": "uri=https%3A//loggerservice.com%3A1234/%3Ftoken%3Dabc1234%26type%3Dvector",
+    "output": "{\"uri\":\"https://loggerservice.com:1234/?token=abc1234\\u0026type=vector\"}",
+    "error": false
+  },
+  {
+    "query": "uri=https%3A//loggerservice.com%3A1234/%3Ftoken%3Dabc1234%26type%3Dvector%26key%3Dvalue%2Bvalue2",
+    "output": "{\"uri\":\"https://loggerservice.com:1234/?token=abc1234\\u0026type=vector\\u0026key=value+value2\"}",
+    "error": false
+  },
+  {
+    "query": "a=1",
+    "output": "{\"a\":1}",
+    "error": false
+  },
+  {
+    "query": "a=-1.5",
+    "output": "{\"a\":-1.5}",
+    "error": false
+  },
+  {
+    "query": "a=1.0",
+    "output": "{\"a\":1}",
+    "error": false
+  },
+  {
+    "query": "a=1e3",
+    "output": "{\"a\":1000}",
+    "error": false
+  },
+  {
+    "query": "a=true",
+    "output": "{\"a\":true}",
+    "error": false
+  },
+  {
+    "query": "a=false",
+    "output": "{\"a\":false}",
+    "error": false
+  },
+  {
+    "query": "a=null",
+    "output": "{\"a\":null}",
+    "error": false
+  },
+  {
+    "query": "a=12345678901234567890",
+    "output": "{\"a\":12345678901234567000}",
+    "error": false
+  },
+  {
+    "query": "a=+1",
+    "output": "{\"a\":1}",
+    "error": false
+  },
+  {
+    "query": "a=01",
+    "output": "{\"a\":\"01\"}",
+    "error": false
+  },
+  {
+    "query": "a=.5",
+    "output": "{\"a\":\".5\"}",
+    "error": false
+  },
+  {
+    "query": "a=NaN",
+    "output": "{\"a\":\"NaN\"}",
+    "error": false
+  },
+  {
+    "query": "a=%221%22",
+    "output": "{\"a\":\"1\"}",
+    "error": false
+  },
+  {
+    "query": "a=\"123\"",
+    "output": "{\"a\":\"123\"}",
+    "error": false
+  },
+  {
+    "query": "a=\"true\"",
+    "output": "{\"a\":\"true\"}",
+    "error": false
+  },
+  {
+    "query": "a={\"a\":1}",
+    "output": "{\"a\":{\"a\":1}}",
+    "error": false
+  },
+  {
+    "query": "a[b]={\"a\":1}",
+    "output": "{\"a\":{\"b\":{\"a\":1}}}",
+    "error": false
+  },
+  {
+    "query": "a=[1,2]",
+    "output": "{\"a\":[1,2]}",
+    "error": false
+  },
+  {
+    "query": "a={}",
+    "output": "{\"a\":{}}",
+    "error": false
+  },
+  {
+    "query": "a=[]",
+    "output": "{\"a\":[]}",
+    "error": false
+  },
+  {
+    "query": "a=",
+    "output": "{\"a\":\"\"}",
+    "error": false
+  },
+  {
+    "query": "a=%5C",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a[b]=%5C",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a=%5Cn",
+    "output": "{\"a\":\"\\n\"}",
+    "error": false
+  },
+  {
+    "query": "a=%5Cu0026",
+    "output": "{\"a\":\"\\u0026\"}",
+    "error": false
+  },
+  {
+    "query": "a=%5C%5Cu0026",
+    "output": "{\"a\":\"\\\\u0026\"}",
+    "error": false
+  },
+  {
+    "query": "a=%22a%5Cb%22",
+    "output": "{\"a\":\"a\\b\"}",
+    "error": false
+  },
+  {
+    "query": "x=\"a\\b\"",
+    "output": "{\"x\":\"a\\b\"}",
+    "error": false
+  },
+  {
+    "query": "a=a\"b",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a=%7B%22data%22%3A",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a=%09",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a=base64enc%3AdW5peDovLy94",
+    "output": "{\"a\":\"base64enc:dW5peDovLy94\"}",
+    "error": false
+  },
+  {
+    "query": "a[b]=base64enc%3AdW5peDovLy94",
+    "output": "{\"a\":{\"b\":\"base64enc:dW5peDovLy94\"}}",
+    "error": false
+  },
+  {
+    "query": "a[=1",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a[b=1",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a]b=1",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a]=1",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a[",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a[b",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a[x]=1\u0026a=2",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a[]=1\u0026a=2",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a[]=1\u0026a[x]=1",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a[x]=1\u0026a[]=1",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a[]=1\u0026a[0][k]=2",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a[0][k]=2\u0026a[]=1",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a={}\u0026a=1",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a=[]\u0026a=1",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a={}\u0026a[]=1",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a[]=1\u0026a={}",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a=[]\u0026a[x]=1",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a=2\u0026a[x]=1",
+    "output": "{\"a\":{\"x\":1}}",
+    "error": false
+  },
+  {
+    "query": "a=1\u0026a[]=2",
+    "output": "{\"a\":[2]}",
+    "error": false
+  },
+  {
+    "query": "a=1\u0026a=2",
+    "output": "{\"a\":2}",
+    "error": false
+  },
+  {
+    "query": "[a]=1",
+    "output": "{\"\":{\"a\":1}}",
+    "error": false
+  },
+  {
+    "query": "=1",
+    "output": "{\"\":1}",
+    "error": false
+  },
+  {
+    "query": "a[]b=1",
+    "output": "{\"a\":[null]}",
+    "error": false
+  },
+  {
+    "query": "a[][b]=1",
+    "output": "{\"a\":[{\"b\":1}]}",
+    "error": false
+  },
+  {
+    "query": "labels={}\u0026labels[x]=y",
+    "output": "{\"labels\":{\"x\":\"y\"}}",
+    "error": false
+  },
+  {
+    "query": "labels[x]=y\u0026labels={}",
+    "output": "{\"labels\":{\"x\":\"y\"}}",
+    "error": false
+  },
+  {
+    "query": "a={}\u0026a={}",
+    "output": "{\"a\":{}}",
+    "error": false
+  },
+  {
+    "query": "a=[]\u0026a[]=1",
+    "output": "{\"a\":[1]}",
+    "error": false
+  },
+  {
+    "query": "a=1\u0026a={}",
+    "output": "{\"a\":{}}",
+    "error": false
+  },
+  {
+    "query": "a[]=1\u0026a=[]",
+    "output": "{\"a\":[1]}",
+    "error": false
+  },
+  {
+    "query": "a=1\u0026a=[]",
+    "output": "{\"a\":[]}",
+    "error": false
+  },
+  {
+    "query": "buffer[0][type]=memory",
+    "output": "{\"buffer\":{\"0\":{\"type\":\"memory\"}}}",
+    "error": false
+  },
+  {
+    "query": "buffer[0][type]=memory\u0026buffer[1][type]=disk",
+    "output": "{\"buffer\":{\"0\":{\"type\":\"memory\"},\"1\":{\"type\":\"disk\"}}}",
+    "error": false
+  },
+  {
+    "query": "tags[2024][x]=y",
+    "output": "{\"tags\":{\"2024\":{\"x\":\"y\"}}}",
+    "error": false
+  },
+  {
+    "query": "labels[1][x]=y",
+    "output": "{\"labels\":{\"1\":{\"x\":\"y\"}}}",
+    "error": false
+  },
+  {
+    "query": "a[0][]=1",
+    "output": "{\"a\":{\"0\":[1]}}",
+    "error": false
+  },
+  {
+    "query": "a[0][1]=x",
+    "output": "{\"a\":{\"0\":{\"1\":\"x\"}}}",
+    "error": false
+  },
+  {
+    "query": "a[1024][k]=1",
+    "output": "{\"a\":{\"1024\":{\"k\":1}}}",
+    "error": false
+  },
+  {
+    "query": "a[0][k]=1\u0026a[2][k]=1",
+    "output": "{\"a\":{\"0\":{\"k\":1},\"2\":{\"k\":1}}}",
+    "error": false
+  },
+  {
+    "query": "a[]=1\u0026a[0][k]=2",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "labels[1]=x",
+    "output": "{\"labels\":{\"1\":\"x\"}}",
+    "error": false
+  },
+  {
+    "query": "tags[2024]=x",
+    "output": "{\"tags\":{\"2024\":\"x\"}}",
+    "error": false
+  },
+  {
+    "query": "a[01][k]=1",
+    "output": "{\"a\":{\"01\":{\"k\":1}}}",
+    "error": false
+  },
+  {
+    "query": "a[0]=x\u0026a[0][k]=y",
+    "output": "{\"a\":{\"0\":{\"k\":\"y\"}}}",
+    "error": false
+  },
+  {
+    "query": "a[x%5Dy]=1",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "\u0026a=1",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a=1\u0026",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "a=1\u0026\u0026b=2",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "",
+    "output": null,
+    "error": true
+  },
+  {
+    "query": "encoding[codec]=json",
+    "output": "{\"encoding\":{\"codec\":\"json\"}}",
+    "error": false
+  },
+  {
+    "query": "encoding[codec]=text",
+    "output": "{\"encoding\":{\"codec\":\"text\"}}",
+    "error": false
+  },
+  {
+    "query": "api_key=abc123",
+    "output": "{\"api_key\":\"abc123\"}",
+    "error": false
+  },
+  {
+    "query": "path=/var/log/dokku/apps/node-js-app/cron.log\u0026encoding[codec]=text",
+    "output": "{\"encoding\":{\"codec\":\"text\"},\"path\":\"/var/log/dokku/apps/node-js-app/cron.log\"}",
+    "error": false
+  },
+  {
+    "query": "path=/var/log/dokku/apps/node-js-app/cron-{{ dokku_cron_id }}.log\u0026encoding[codec]=text",
+    "output": "{\"encoding\":{\"codec\":\"text\"},\"path\":\"/var/log/dokku/apps/node-js-app/cron-{{ dokku_cron_id }}.log\"}",
+    "error": false
+  },
+  {
+    "query": "path=/var/log/dokku/apps/node-js-app/cron.log\u0026encoding[codec]=text\u0026idle_timeout_secs=5",
+    "output": "{\"encoding\":{\"codec\":\"text\"},\"idle_timeout_secs\":5,\"path\":\"/var/log/dokku/apps/node-js-app/cron.log\"}",
+    "error": false
+  },
+  {
+    "query": "path=/var/log/dokku/apps/node-js-app/%25Y-%25m-%25d.log",
+    "output": "{\"path\":\"/var/log/dokku/apps/node-js-app/%Y-%m-%d.log\"}",
+    "error": false
+  },
+  {
+    "query": "endpoint=https://host\u0026encoding[codec]=text\u0026auth[token]=foobar%3D\u0026auth[strategy]=bearer",
+    "output": "{\"auth\":{\"strategy\":\"bearer\",\"token\":\"foobar=\"},\"encoding\":{\"codec\":\"text\"},\"endpoint\":\"https://host\"}",
+    "error": false
+  },
+  {
+    "query": "create_missing_group=true\u0026create_missing_stream=true\u0026group_name=groupname\u0026encoding[codec]=json\u0026region=sa-east-1\u0026stream_name={{ host }}\u0026auth[access_key_id]=KSDSIDJSAJD\u0026auth[secret_access_key]=2932JSDJ%252BKSDSDJ",
+    "output": "{\"auth\":{\"access_key_id\":\"KSDSIDJSAJD\",\"secret_access_key\":\"2932JSDJ+KSDSDJ\"},\"create_missing_group\":true,\"create_missing_stream\":true,\"encoding\":{\"codec\":\"json\"},\"group_name\":\"groupname\",\"region\":\"sa-east-1\",\"stream_name\":\"{{ host }}\"}",
+    "error": false
+  },
+  {
+    "query": "process=base64enc%3Ae3sgcHJpbnQgInt7IHBvZCB9fSIgfX0K",
+    "output": "{\"process\":\"base64enc:e3sgcHJpbnQgInt7IHBvZCB9fSIgfX0K\"}",
+    "error": false
+  },
+  {
+    "query": "librdkafka_options[queue.buffering.max.ms]=5000",
+    "output": "{\"librdkafka_options\":{\"queue.buffering.max.ms\":5000}}",
+    "error": false
+  },
+  {
+    "query": "a%C3%A9[b]=%C3%A9",
+    "output": "{\"aé\":{\"b\":\"é\"}}",
+    "error": false
+  },
+  {
+    "query": "a+b[c%20d]=1",
+    "output": "{\"a b\":{\"c d\":1}}",
+    "error": false
+  }
+]

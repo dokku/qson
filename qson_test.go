@@ -1,6 +1,7 @@
 package qson
 
 import (
+	"errors"
 	"fmt"
 	"testing"
 )
@@ -108,31 +109,29 @@ func TestToJSONBig(t *testing.T) {
 	}
 }
 
+// A repeated key is an error rather than last-wins.
 func TestToJSONDuplicateKey(t *testing.T) {
 	query := "cat=1&cat=2"
-	expected := `{"cat":2}`
 	actual, err := ToJSON(query)
-	if err != nil {
-		t.Error(err)
-	}
-	actualStr := string(actual)
-	if actualStr != expected {
-		t.Errorf("Expected: %s Actual: %s", expected, actualStr)
+	if !errors.Is(err, ErrConflict) {
+		t.Errorf("Expected a conflict error. Actual: %v %s", err, actual)
 	}
 }
 
+// Pairs split on their first "=", so a raw "=" in a key leaves an
+// unbalanced key, which is an error. An encoded "=" stays in the key.
 func TestSplitKeyAndValue(t *testing.T) {
-	param := "a[dog][=cat]=123"
-	eKey, eValue := "a[dog][=cat]", "123"
-	aKey, aValue, err := splitKeyAndValue(param)
+	if _, err := ToJSON("a[dog][=cat]=123"); !errors.Is(err, ErrInvalidKey) {
+		t.Errorf("Expected a key error. Actual: %v", err)
+	}
+
+	expected := `{"a":{"dog":{"=cat":123}}}`
+	actual, err := ToJSON("a[dog][%3Dcat]=123")
 	if err != nil {
 		t.Error(err)
 	}
-	if eKey != aKey {
-		t.Errorf("Keys do not match. Expected: %s Actual: %s", eKey, aKey)
-	}
-	if eValue != aValue {
-		t.Errorf("Values do not match. Expected: %s Actual: %s", eValue, aValue)
+	if string(actual) != expected {
+		t.Errorf("Expected: %s Actual: %s", expected, actual)
 	}
 }
 
@@ -175,36 +174,6 @@ func TestWithEqualSignInValue(t *testing.T) {
 func TestEncodedAmpersand2(t *testing.T) {
 	query := "filter=parent%3Dflow12345%26request%3Dreq12345&meta.limit=20&meta.offset=0"
 	expected := map[string]interface{}{"filter": "parent=flow12345&request=req12345", "meta.limit": float64(20), "meta.offset": float64(0)}
-	actual := make(map[string]interface{})
-	err := Unmarshal(&actual, query)
-	if err != nil {
-		t.Error(err)
-	}
-	for k, v := range actual {
-		if nv, ok := expected[k]; !ok || nv != v {
-			t.Errorf("Expected: %+v Actual: %+v", expected, actual)
-		}
-	}
-}
-
-func TestPanicWhenParamsArentOfTheSameTypeMap(t *testing.T) {
-	query := "em[x]=y&em=zzz"
-	expected := map[string]interface{}{"em": "zzz"}
-	actual := make(map[string]interface{})
-	err := Unmarshal(&actual, query)
-	if err != nil {
-		t.Error(err)
-	}
-	for k, v := range actual {
-		if nv, ok := expected[k]; !ok || nv != v {
-			t.Errorf("Expected: %+v Actual: %+v", expected, actual)
-		}
-	}
-}
-
-func TestPanicWhenParamsArentOfTheSameTypeList(t *testing.T) {
-	query := "em[]=y&em=zzz"
-	expected := map[string]interface{}{"em": "zzz"}
 	actual := make(map[string]interface{})
 	err := Unmarshal(&actual, query)
 	if err != nil {
